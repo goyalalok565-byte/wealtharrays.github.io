@@ -15,16 +15,6 @@ await context.addInitScript(()=>{
 const page=await context.newPage();
 const errors=[];
 page.on('pageerror',error=>errors.push(String(error)));
-await page.addInitScript(() => {
-  window.turnstile = {
-    render(_container, options) { window.__waTurnstileOptions = options; return "browser-test-widget"; },
-    reset() {},
-    execute() { Promise.resolve().then(() => window.__waTurnstileOptions.callback("browser-test-turnstile-token")); }
-  };
-});
-await page.route('**/v1/security-config',route=>route.fulfill({
-  status:200,contentType:'application/json',body:JSON.stringify({configured:true,site_key:'browser-test-site-key'})
-}));
 
 async function dismissConsent(){
   const dialog=page.locator('#wa-consent, [role="dialog"][aria-label*="Privacy" i]').first();
@@ -50,6 +40,7 @@ try{
       const request=route.request();
       const headers=request.headers();
       assert.equal(headers.authorization,'Bearer cloud-sync-browser-test-token','cloud request must use the signed-in session token');
+      assert.equal(headers['cf-turnstile-response'],'browser-test-turnstile-token','cloud writes must include a fresh Turnstile token');
       if(request.method()==='POST'){
         const body=request.postDataJSON();
         assert.equal(body.calculator_id,item.kind,'cloud save must use the correct workspace id');
@@ -68,6 +59,7 @@ try{
     await page.locator(item.save).waitFor({state:'visible',timeout:15000});
     await dismissConsent();
     const original=await page.locator(item.field).inputValue();
+    await page.evaluate(() => { window.WATurnstile = { async getToken() { return 'browser-test-turnstile-token'; } }; });
     await page.locator(item.save).click();
     await page.waitForFunction(selector=>document.querySelector(selector)?.textContent.toLowerCase().includes('synced'),item.status,{timeout:15000});
     assert.equal(writes,1,item.kind+' must issue exactly one cloud save');
