@@ -28,8 +28,8 @@ function walk(dir, rel = '') {
 walk(dist);
 for (const file of actual.filter(name => name.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
-  const executableInlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(match => !/\\bsrc\\s*=/.test(match[1]) && !/application\\/ld\\+json/i.test(match[1]) && match[2].trim());
+  const executableInlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(match => !/\bsrc\s*=/.test(match[1]) && !/application\/ld\+json/i.test(match[1]) && match[2].trim());
   if (executableInlineScripts.length) fail(file + ': executable inline scripts violate the strict script-src policy');
 }
 const actualSorted = actual.sort();
