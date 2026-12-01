@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import { runLighthouse } from './lighthouse-runner.mjs';
 
-const base = (process.env.BASE_URL || 'https://wealtharrays.com').replace(/\/$/, '');
-const outputDir = process.env.LH_OUTPUT_DIR || '/tmp/wa-lighthouse';
+const baseUrl = new URL(process.env.BASE_URL || 'https://wealtharrays.com');
+if (!['wealtharrays.com', '127.0.0.1'].includes(baseUrl.hostname)) throw new Error('Desktop Lighthouse BASE_URL host is not allowlisted.');
+const base = baseUrl.origin;
+const outputDir = '/tmp/wa-lighthouse';
 const runsPerRoute = 3;
 const url = base + '/';
 fs.mkdirSync(outputDir, { recursive: true });
