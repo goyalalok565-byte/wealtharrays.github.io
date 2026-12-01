@@ -13,6 +13,8 @@ const homepageHtml = fs.readFileSync(homepagePath, 'utf8');
 const publisherMeta = /<meta\s+name=["']google-adsense-account["']\s+content=["']ca-pub-6507600103785450["']/i;
 if (!publisherMeta.test(homepageHtml)) fail('homepage AdSense publisher verification meta tag was removed from dist output');
 if (/adsbygoogle\.js/i.test(homepageHtml) || homepageHtml.includes('/wa-ad-loader.js')) fail('homepage ownership verification must not load AdSense without an eligible ad slot');
+if (homepageHtml.includes('<ins class="adsbygoogle"')) fail('homepage is intentionally excluded from AdSense and must not contain an inactive ad slot');
+if (homepageHtml.includes('(adsbygoogle=window.adsbygoogle||[]).push({});')) fail('homepage must not contain an inline AdSense bootstrap blocked by the strict script-src policy');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 if (manifest.schema_version !== 1) fail('unsupported manifest schema');
 const actual = [];
