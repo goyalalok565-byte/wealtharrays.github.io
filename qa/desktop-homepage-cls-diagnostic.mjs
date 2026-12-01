@@ -1,10 +1,13 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { runLighthouse } from './lighthouse-runner.mjs';
 
 const baseUrl = new URL(process.env.BASE_URL || 'https://wealtharrays.com');
 if (!['wealtharrays.com', '127.0.0.1'].includes(baseUrl.hostname)) throw new Error('Desktop Lighthouse BASE_URL host is not allowlisted.');
 const base = baseUrl.origin;
-const outputDir = '/tmp/wa-lighthouse';
+const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-desktop-home-cls-'));
+if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'WA_DESKTOP_CLS_OUTPUT_DIR=' + outputDir + '\\n');
 const runsPerRoute = 3;
 const url = base + '/';
 fs.mkdirSync(outputDir, { recursive: true });
@@ -30,7 +33,7 @@ function auditItems(report, key) {
 
 const runs = [];
 for (let run = 1; run <= runsPerRoute; run++) {
-  const reportPath = outputDir + '/desktop-home-run' + run + '.json';
+  const reportPath = path.join(outputDir, 'desktop-home-run' + run + '.json');
   console.log('\n=== Desktop homepage Lighthouse run ' + run + '/' + runsPerRoute + ': ' + url + ' ===');
   runLighthouse([
     url,
@@ -81,6 +84,6 @@ const summary = {
   medianCls: values.length === runsPerRoute ? values[Math.floor(values.length / 2)] : null,
   runs
 };
-const summaryPath = outputDir + '/desktop-homepage-cls-summary.json';
+const summaryPath = path.join(outputDir, 'desktop-homepage-cls-summary.json');
 fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
 console.log('\nDesktop homepage CLS diagnostic written to ' + summaryPath);
