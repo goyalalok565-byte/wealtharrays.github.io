@@ -94,6 +94,11 @@ jobs:
           BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
           LH_OUTPUT_DIR: /tmp/wa-lighthouse
         run: node qa/mobile-lighthouse-baseline.mjs
+      - name: Diagnose desktop homepage CLS and capture shift culprits
+        env:
+          BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
+          LH_OUTPUT_DIR: /tmp/wa-lighthouse
+        run: node qa/desktop-homepage-cls-diagnostic.mjs
       - name: Diagnose homepage TBT without Google Funding Choices
         env:
           BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
