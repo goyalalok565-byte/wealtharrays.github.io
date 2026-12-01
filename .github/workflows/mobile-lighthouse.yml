@@ -117,7 +117,7 @@ jobs:
           name: wealth-arrays-seven-page-mobile-performance
           path: |
             /tmp/wa-lighthouse/
-            ${{ env.WA_DESKTOP_CLS_OUTPUT_DIR }}/
+            ${{ env.WA_DESKTOP_CLS_OUTPUT_DIR || '/tmp/wa-lighthouse' }}
           retention-days: 14
 
   main-homepage-baseline:
