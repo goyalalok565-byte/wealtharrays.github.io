@@ -7,7 +7,7 @@ const baseUrl = new URL(process.env.BASE_URL || 'https://wealtharrays.com');
 if (!['wealtharrays.com', '127.0.0.1'].includes(baseUrl.hostname)) throw new Error('Desktop Lighthouse BASE_URL host is not allowlisted.');
 const base = baseUrl.origin;
 const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-desktop-home-cls-'));
-if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'WA_DESKTOP_CLS_OUTPUT_DIR=' + outputDir + '\\n');
+if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'WA_DESKTOP_CLS_OUTPUT_DIR=' + outputDir + '\n');
 const runsPerRoute = 3;
 const url = base + '/';
 fs.mkdirSync(outputDir, { recursive: true });
