@@ -15,12 +15,6 @@ if (!publisherMeta.test(homepageHtml)) fail('homepage AdSense publisher verifica
 if (/adsbygoogle\.js/i.test(homepageHtml) || homepageHtml.includes('/wa-ad-loader.js')) fail('homepage ownership verification must not load AdSense without an eligible ad slot');
 if (homepageHtml.includes('<ins class="adsbygoogle"')) fail('homepage is intentionally excluded from AdSense and must not contain an inactive ad slot');
 if (homepageHtml.includes('(adsbygoogle=window.adsbygoogle||[]).push({});')) fail('homepage must not contain an inline AdSense bootstrap blocked by the strict script-src policy');
-for (const file of actualHtmlFiles(dist)) {
-  const html = fs.readFileSync(file, 'utf8');
-  const executableInlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(match => !/\\bsrc\\s*=/.test(match[1]) && !/application\\/ld\\+json/i.test(match[1]) && match[2].trim());
-  if (executableInlineScripts.length) fail(path.relative(dist, file) + ': executable inline scripts violate the strict script-src policy');
-}
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 if (manifest.schema_version !== 1) fail('unsupported manifest schema');
 const actual = [];
@@ -32,6 +26,12 @@ function walk(dir, rel = '') {
   }
 }
 walk(dist);
+for (const file of actual.filter(name => name.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  const executableInlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter(match => !/\\bsrc\\s*=/.test(match[1]) && !/application\\/ld\\+json/i.test(match[1]) && match[2].trim());
+  if (executableInlineScripts.length) fail(file + ': executable inline scripts violate the strict script-src policy');
+}
 const actualSorted = actual.sort();
 const declared = [...(manifest.deployment_files || [])].sort();
 if (JSON.stringify(actualSorted) !== JSON.stringify(declared)) fail('manifest does not match the exact dist file inventory');
