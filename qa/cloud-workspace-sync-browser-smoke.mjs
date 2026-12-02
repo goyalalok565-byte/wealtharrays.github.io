@@ -22,6 +22,9 @@ await page.addInitScript(() => {
     execute() { Promise.resolve().then(() => window.__waTurnstileOptions.callback("browser-test-turnstile-token")); }
   };
 });
+await page.route('**/wa-turnstile.js',route=>route.fulfill({
+  status:200,contentType:'application/javascript',body:'window.WATurnstile = Object.freeze({ getToken: async () => "browser-test-turnstile-token" });'
+}));
 await page.route('**/v1/security-config',route=>route.fulfill({
   status:200,contentType:'application/json',body:JSON.stringify({configured:true,site_key:'browser-test-site-key'})
 }));
