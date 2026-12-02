@@ -49,6 +49,11 @@ jobs:
         run: |
           npm install --no-save lighthouse@13.0.1 playwright
           npx playwright install chromium --with-deps
+      - name: Diagnose desktop homepage CLS and capture shift culprits
+        env:
+          BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
+          LH_OUTPUT_DIR: /tmp/wa-lighthouse
+        run: node qa/desktop-homepage-cls-diagnostic.mjs
       - name: Audit all pre-rendered calculator shells
         if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
         env:
@@ -110,7 +115,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: wealth-arrays-seven-page-mobile-performance
-          path: /tmp/wa-lighthouse/
+          path: |
+            /tmp/wa-lighthouse/
+            ${{ env.WA_DESKTOP_CLS_OUTPUT_DIR || '/tmp/wa-lighthouse' }}
           retention-days: 14
 
   main-homepage-baseline:
