@@ -35,6 +35,8 @@ try{
   for(const item of cases){
     let stored=null;
     let writes=0;
+    const routeErrors=[];
+    const observedRequests=[];
     await page.unrouteAll({behavior:'wait'});
     let turnstileStubbed=0;
     // Match the cache-busting query string on the script URL as well.
@@ -45,18 +47,24 @@ try{
     await page.route('**/v1/scenarios',async route=>{
       const request=route.request();
       const headers=request.headers();
-      assert.equal(headers.authorization,'Bearer cloud-sync-browser-test-token','cloud request must use the signed-in session token');
-      if(request.method()==='POST'){
-        assert.equal(headers['cf-turnstile-response'],'browser-test-turnstile-token','cloud writes must include a fresh Turnstile token');
-        const body=request.postDataJSON();
-        assert.equal(body.calculator_id,item.kind,'cloud save must use the correct workspace id');
-        assert.ok(body.inputs&&typeof body.inputs==='object','cloud save must include plan inputs');
-        assert.equal(body.results,null,'planning workspaces should store inputs and recalculate after loading');
-        writes++;
-        stored={id:'browser-test-'+item.kind,calculator_id:body.calculator_id,name:body.name,inputs:body.inputs,created_at:new Date().toISOString()};
-        await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({saved:true,scenario:stored,entitlement:{tier:'free',used:1,limit:3}})});
-      }else{
-        await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({scenarios:stored?[stored]:[],entitlement:{tier:'free',used:stored?1:0,limit:3}})});
+      observedRequests.push({method:request.method(),url:request.url(),authorization:headers.authorization||null,turnstile:headers['cf-turnstile-response']||null});
+      try {
+        assert.equal(headers.authorization,'Bearer cloud-sync-browser-test-token','cloud request must use the signed-in session token');
+        if(request.method()==='POST'){
+          assert.equal(headers['cf-turnstile-response'],'browser-test-turnstile-token','cloud writes must include a fresh Turnstile token');
+          const body=request.postDataJSON();
+          assert.equal(body.calculator_id,item.kind,'cloud save must use the correct workspace id');
+          assert.ok(body.inputs&&typeof body.inputs==='object','cloud save must include plan inputs');
+          assert.equal(body.results,null,'planning workspaces should store inputs and recalculate after loading');
+          writes++;
+          stored={id:'browser-test-'+item.kind,calculator_id:body.calculator_id,name:body.name,inputs:body.inputs,created_at:new Date().toISOString()};
+          await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({saved:true,scenario:stored,entitlement:{tier:'free',used:1,limit:3}})});
+        }else{
+          await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({scenarios:stored?[stored]:[],entitlement:{tier:'free',used:stored?1:0,limit:3}})});
+        }
+      } catch(error) {
+        routeErrors.push(error.message);
+        await route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({error:{message:error.message}})});
       }
     });
     // Do not wait for networkidle: third-party analytics/ads or persistent requests
@@ -67,7 +75,12 @@ try{
     await dismissConsent();
     const original=await page.locator(item.field).inputValue();
     await page.locator(item.save).click();
-    await page.waitForFunction(selector=>document.querySelector(selector)?.textContent.toLowerCase().includes('synced'),item.status,{timeout:15000});
+    try {
+      await page.waitForFunction(selector=>document.querySelector(selector)?.textContent.toLowerCase().includes('synced'),item.status,{timeout:15000});
+    } catch(error) {
+      const status=await page.locator(item.status).innerText().catch(()=>'(status unavailable)');
+      throw new Error(item.kind+' cloud save did not complete: status="'+status+'"; writes='+writes+'; Turnstile stubs='+turnstileStubbed+'; requests='+JSON.stringify(observedRequests)+'; routeErrors='+JSON.stringify(routeErrors)+'; '+error.message);
+    }
     assert.equal(writes,1,item.kind+' must issue exactly one cloud save');
     assert.ok(stored,'cloud save should persist a plan snapshot');
     await page.locator(item.field).fill('999999');
