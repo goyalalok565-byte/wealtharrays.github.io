@@ -36,15 +36,18 @@ try{
     let stored=null;
     let writes=0;
     await page.unrouteAll({behavior:'wait'});
-    await page.route('**/wa-turnstile.js',route=>route.fulfill({
-      status:200,contentType:'application/javascript',body:'window.WATurnstile = Object.freeze({ getToken: async () => "browser-test-turnstile-token" });'
-    }));
+    let turnstileStubbed=0;
+    // Match the cache-busting query string on the script URL as well.
+    await page.route(/\/wa-turnstile\.js(?:\?.*)?$/,route=>{
+      turnstileStubbed++;
+      return route.fulfill({status:200,contentType:'application/javascript',body:'window.WATurnstile = Object.freeze({ getToken: async () => "browser-test-turnstile-token" });'});
+    });
     await page.route('**/v1/scenarios',async route=>{
       const request=route.request();
       const headers=request.headers();
       assert.equal(headers.authorization,'Bearer cloud-sync-browser-test-token','cloud request must use the signed-in session token');
-      assert.equal(headers['cf-turnstile-response'],'browser-test-turnstile-token','cloud writes must include a fresh Turnstile token');
       if(request.method()==='POST'){
+        assert.equal(headers['cf-turnstile-response'],'browser-test-turnstile-token','cloud writes must include a fresh Turnstile token');
         const body=request.postDataJSON();
         assert.equal(body.calculator_id,item.kind,'cloud save must use the correct workspace id');
         assert.ok(body.inputs&&typeof body.inputs==='object','cloud save must include plan inputs');
@@ -60,9 +63,9 @@ try{
     // can keep a static page busy even after the app is fully usable.
     await page.goto(baseUrl+item.path,{waitUntil:'domcontentloaded'});
     await page.locator(item.save).waitFor({state:'visible',timeout:15000});
+    assert.equal(turnstileStubbed,1,item.kind+' must load the deterministic Turnstile browser stub');
     await dismissConsent();
     const original=await page.locator(item.field).inputValue();
-    await page.evaluate(() => { window.WATurnstile = { async getToken() { return 'browser-test-turnstile-token'; } }; });
     await page.locator(item.save).click();
     await page.waitForFunction(selector=>document.querySelector(selector)?.textContent.toLowerCase().includes('synced'),item.status,{timeout:15000});
     assert.equal(writes,1,item.kind+' must issue exactly one cloud save');
