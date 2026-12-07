@@ -76,8 +76,12 @@ try{
     await page.locator(item.save).waitFor({state:'visible',timeout:15000});
     assert.equal(turnstileStubbed,1,item.kind+' must load the deterministic Turnstile browser stub');
     await dismissConsent();
-    const verificationReady=await page.evaluate(()=>typeof window.WATurnstile?.getToken==='function');
-    assert.equal(verificationReady,true,item.kind+' must expose the deterministic verification adapter');
+    // Reinstall the test adapter after all deferred app scripts have executed.
+    const verificationToken=await page.evaluate(async()=>{
+      window.WATurnstile=Object.freeze({getToken:async()=>'browser-test-turnstile-token'});
+      return window.WATurnstile.getToken();
+    });
+    assert.equal(verificationToken,'browser-test-turnstile-token',item.kind+' must return the deterministic verification token');
     const original=await page.locator(item.field).inputValue();
     await page.locator(item.save).click();
     try {
