@@ -27,7 +27,9 @@ export const MODEL_LIST = [
   { id: "roi", version: API_VERSION, title: "Return on investment", inputs: ["initialCost", "finalValue", "years"], assumptions: "Endpoint gain and annualized return; ignores interim cash flows, fees, taxes and timing differences." },
   { id: "net-worth", version: API_VERSION, title: "Net worth", inputs: ["cash", "investments", "property", "liabilities"], assumptions: "Point-in-time assets less liabilities; values are supplied by the user and are not independently verified." },
   { id: "emergency-fund", version: API_VERSION, title: "Emergency fund target", inputs: ["monthlyExpenses", "targetMonths", "currentSavings", "monthlySaving"], assumptions: "Target equals monthly expenses multiplied by the selected months; excludes investment returns and inflation." },
-  { id: "rule-of-72", version: API_VERSION, title: "Rule of 72", inputs: ["annualRate", "targetMultiple"], assumptions: "Rule-of-72 is an approximation; exact doubling/multiple time assumes a constant effective annual return and no contributions or withdrawals." }
+  { id: "rule-of-72", version: API_VERSION, title: "Rule of 72", inputs: ["annualRate", "targetMultiple"], assumptions: "Rule-of-72 is an approximation; exact doubling/multiple time assumes a constant effective annual return and no contributions or withdrawals." },
+  { id: "salary-hourly", version: API_VERSION, title: "Salary to hourly conversion", inputs: ["direction", "amount", "hoursPerWeek", "weeksPerYear"], assumptions: "Straight-line gross-pay conversion; excludes taxes, benefits, overtime and unpaid time not reflected in working weeks." },
+  { id: "profit-margin", version: API_VERSION, title: "Gross and net profit margin", inputs: ["revenue", "cogs", "expenses"], assumptions: "Gross profit subtracts cost of goods sold; net profit also subtracts operating expenses. Margins are undefined when revenue is zero." }
 ];
 const numeric = (v, name, { min = 0, max = 1e15, optional = false, fallback } = {}) => {
   if (optional && (v === undefined || v === null || v === "")) v = fallback;
@@ -157,9 +159,31 @@ export function calculate(model, input) {
       assumptions = "Rule-of-72 is approximate; exact values assume a constant effective annual return with no cash flows.";
       break;
     }
+    case "salary-hourly": {
+      const direction = v.direction === undefined ? "toHourly" : v.direction;
+      if (!["toHourly", "toSalary"].includes(direction)) throw Object.assign(new Error("direction must be 'toHourly' or 'toSalary'."), { field: "direction" });
+      const amount = n("amount");
+      const hoursPerWeek = n("hoursPerWeek", { min: 1, max: 100 });
+      const weeksPerYear = n("weeksPerYear", { min: 1, max: 52 });
+      const totalHours = hoursPerWeek * weeksPerYear;
+      results = direction === "toHourly"
+        ? [number("Working hours per year", totalHours), money("Gross hourly rate", amount / totalHours)]
+        : [number("Working hours per year", totalHours), money("Gross annual salary", amount * totalHours)];
+      assumptions = "Straight-line gross-pay conversion; excludes taxes, benefits and overtime.";
+      break;
+    }
+    case "profit-margin": {
+      const revenue = n("revenue"), cogs = n("cogs"), expenses = n("expenses");
+      const grossProfit = revenue - cogs, netProfit = grossProfit - expenses;
+      const grossMargin = revenue === 0 ? null : grossProfit / revenue * 100;
+      const netMargin = revenue === 0 ? null : netProfit / revenue * 100;
+      results = [money("Gross profit", grossProfit), percent("Gross margin", grossMargin), money("Net profit", netProfit), percent("Net margin", netMargin)];
+      assumptions = "Gross profit subtracts cost of goods sold; net profit also subtracts operating expenses. Margins are undefined when revenue is zero.";
+      break;
+    }
     default: throw Object.assign(new Error("Unsupported model. Use GET /v1/models to list supported models."), { unsupported: true });
   }
-  if (results.some(r => !Number.isFinite(r.value))) throw new Error("Calculation exceeded the supported numeric range.");
+  if (results.some(r => r.value !== null && !Number.isFinite(r.value))) throw new Error("Calculation exceeded the supported numeric range.");
   return { results, assumptions };
 }
 
