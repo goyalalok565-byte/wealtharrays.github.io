@@ -1,15 +1,15 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { runLighthouse } from './lighthouse-runner.mjs';
 
 const baseUrl = new URL(process.env.BASE_URL || 'https://wealtharrays.com');
 if (!['wealtharrays.com', '127.0.0.1'].includes(baseUrl.hostname)) throw new Error('Desktop Lighthouse BASE_URL host is not allowlisted.');
 const base = baseUrl.origin;
-const outputDir = process.env.LH_DESKTOP_OUTPUT_DIR || '/tmp/wa-desktop-home-cls';
+const outputDir = '/tmp/wa-desktop-home-cls';
 fs.rmSync(outputDir, { recursive: true, force: true });
 fs.mkdirSync(outputDir, { recursive: true });
 const runsPerRoute = 3;
 const url = base + '/';
-fs.mkdirSync(outputDir, { recursive: true });
 
 function numeric(report, key) {
   const value = report.audits?.[key]?.numericValue;
