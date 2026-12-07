@@ -11,6 +11,8 @@ await context.addInitScript(()=>{
     expires_at:Math.floor(Date.now()/1000)+3600
   }));
   localStorage.setItem('waAnalyticsConsent','denied');
+  // Test-only browser verification adapter; production Turnstile is never called.
+  window.WATurnstile = Object.freeze({getToken:async()=>'browser-test-turnstile-token'});
 });
 const page=await context.newPage();
 const errors=[];
@@ -42,7 +44,8 @@ try{
     // Match the cache-busting query string on the script URL as well.
     await page.route(/\/wa-turnstile\.js(?:\?.*)?$/,route=>{
       turnstileStubbed++;
-      return route.fulfill({status:200,contentType:'application/javascript',body:'window.WATurnstile = Object.freeze({ getToken: async () => "browser-test-turnstile-token" });'});
+      // The init script installs the deterministic adapter before app scripts execute.
+      return route.fulfill({status:200,contentType:'application/javascript',body:'/* Turnstile disabled in isolated browser smoke; init-script adapter is active. */'});
     });
     await page.route('**/v1/scenarios',async route=>{
       const request=route.request();
@@ -73,6 +76,8 @@ try{
     await page.locator(item.save).waitFor({state:'visible',timeout:15000});
     assert.equal(turnstileStubbed,1,item.kind+' must load the deterministic Turnstile browser stub');
     await dismissConsent();
+    const verificationReady=await page.evaluate(()=>typeof window.WATurnstile?.getToken==='function');
+    assert.equal(verificationReady,true,item.kind+' must expose the deterministic verification adapter');
     const original=await page.locator(item.field).inputValue();
     await page.locator(item.save).click();
     try {
