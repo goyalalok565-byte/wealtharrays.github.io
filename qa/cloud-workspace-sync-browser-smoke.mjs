@@ -36,6 +36,9 @@ try{
     let stored=null;
     let writes=0;
     await page.unrouteAll({behavior:'wait'});
+    await page.route('**/wa-turnstile.js',route=>route.fulfill({
+      status:200,contentType:'application/javascript',body:'window.WATurnstile = Object.freeze({ getToken: async () => "browser-test-turnstile-token" });'
+    }));
     await page.route('**/v1/scenarios',async route=>{
       const request=route.request();
       const headers=request.headers();
