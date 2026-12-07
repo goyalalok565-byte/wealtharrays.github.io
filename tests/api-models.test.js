@@ -14,7 +14,7 @@ test('API model registry exposes the five additional deterministic models', () =
   for (const id of ['recurring-deposit', 'roi', 'net-worth', 'emergency-fund', 'rule-of-72']) {
     assert.ok(ids.has(id), `missing API model: ${id}`);
   }
-  assert.equal(MODEL_LIST.length, 16);
+  assert.equal(MODEL_LIST.length, 18);
 });
 
 test('recurring deposit uses end-of-month annuity-immediate timing', () => {
@@ -62,4 +62,25 @@ test('Rule of 72 exposes approximation and exact constant-return periods', () =>
 test('new API models reject non-finite or missing numeric inputs', () => {
   assert.throws(() => calculate('recurring-deposit', { monthly: Infinity, annualRate: 6, years: 2 }), /monthly/);
   assert.throws(() => calculate('net-worth', { cash: 1, investments: 2, property: 3 }), /liabilities/);
+});
+
+test('salary-hourly converts both directions using explicit annual working hours', () => {
+  const hourly = values('salary-hourly', { direction: 'toHourly', amount: 60000, hoursPerWeek: 40, weeksPerYear: 48 });
+  close(hourly[0], 1920, 'annual working hours');
+  close(hourly[1], 31.25, 'gross hourly rate');
+  const annual = values('salary-hourly', { direction: 'toSalary', amount: 30, hoursPerWeek: 40, weeksPerYear: 48 });
+  close(annual[0], 1920, 'annual working hours');
+  close(annual[1], 57600, 'gross annual salary');
+  assert.throws(() => calculate('salary-hourly', { direction: 'sideways', amount: 100, hoursPerWeek: 40, weeksPerYear: 48 }), /direction/);
+});
+
+test('profit margin separates gross and net profit and preserves undefined zero-revenue margins', () => {
+  const result = calculate('profit-margin', { revenue: 50000, cogs: 28000, expenses: 9000 });
+  const expected = [22000, 44, 13000, 26];
+  result.results.forEach((item, i) => close(item.value, expected[i], 'Profit-margin output ' + i));
+  const zero = calculate('profit-margin', { revenue: 0, cogs: 100, expenses: 50 });
+  assert.equal(zero.results[1].value, null);
+  assert.equal(zero.results[3].value, null);
+  close(zero.results[0].value, -100, 'zero-revenue gross profit');
+  close(zero.results[2].value, -150, 'zero-revenue net profit');
 });
