@@ -1,13 +1,13 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { runLighthouse } from './lighthouse-runner.mjs';
 
 const baseUrl = new URL(process.env.BASE_URL || 'https://wealtharrays.com');
 if (!['wealtharrays.com', '127.0.0.1'].includes(baseUrl.hostname)) throw new Error('Desktop Lighthouse BASE_URL host is not allowlisted.');
 const base = baseUrl.origin;
-const outputDir = '/tmp/wa-desktop-home-cls';
-fs.rmSync(outputDir, { recursive: true, force: true });
-fs.mkdirSync(outputDir, { recursive: true });
+// Create a private, collision-resistant directory instead of using a predictable shared /tmp path.
+const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-desktop-home-cls-'));
 const runsPerRoute = 3;
 const url = base + '/';
 
