@@ -4,120 +4,120 @@
 
 ## Primary pages
 
-- https://wealtharrays.com/ — Homepage and calculator discovery
-- https://wealtharrays.com/tools — Full calculator library
-- https://wealtharrays.com/articles — Financial education guides
-- https://wealtharrays.com/research — Reproducible calculation studies
-- https://wealtharrays.com/methodology — Formulas, assumptions and limitations
-- https://wealtharrays.com/editorial-policy — Editorial standards and corrections
-- https://wealtharrays.com/about — Publisher and site purpose
-- https://wealtharrays.com/contact — Questions and corrections
-- https://wealtharrays.com/faq — Frequently asked questions
-- https://wealtharrays.com/privacy — Privacy and data disclosures
-- https://wealtharrays.com/terms — Terms of use
-- https://wealtharrays.com/disclaimer — Financial, tax and legal disclaimer
-- https://wealtharrays.com/advertising-policy — Advertising and editorial independence
+- [Homepage and calculator discovery](https://wealtharrays.com/)
+- [Full calculator library](https://wealtharrays.com/tools)
+- [Financial education guides](https://wealtharrays.com/articles)
+- [Reproducible calculation studies](https://wealtharrays.com/research)
+- [Formulas, assumptions and limitations](https://wealtharrays.com/methodology)
+- [Editorial standards and corrections](https://wealtharrays.com/editorial-policy)
+- [Publisher and site purpose](https://wealtharrays.com/about)
+- [Questions and corrections](https://wealtharrays.com/contact)
+- [Frequently asked questions](https://wealtharrays.com/faq)
+- [Privacy and data disclosures](https://wealtharrays.com/privacy)
+- [Terms of use](https://wealtharrays.com/terms)
+- [Financial, tax and legal disclaimer](https://wealtharrays.com/disclaimer)
+- [Advertising and editorial independence](https://wealtharrays.com/advertising-policy)
 
 ## All 55 calculators
 
-- SIP Calculator: https://wealtharrays.com/sip-calculator/
-- Compound Interest: https://wealtharrays.com/compound-interest-calculator/
-- Mortgage / Loan EMI: https://wealtharrays.com/mortgage-emi-calculator/
-- ROI Calculator: https://wealtharrays.com/roi-calculator/
-- Simple Interest: https://wealtharrays.com/simple-interest-calculator/
-- Freedom Milestone: https://wealtharrays.com/retirement-calculator/
-- Salary ↔ Hourly: https://wealtharrays.com/salary-to-hourly-calculator/
-- Profit Margin: https://wealtharrays.com/profit-margin-calculator/
-- Fixed Deposit Calculator: https://wealtharrays.com/fixed-deposit-calculator/
-- Recurring Deposit Calculator: https://wealtharrays.com/recurring-deposit-calculator/
-- Lumpsum Calculator: https://wealtharrays.com/lumpsum-calculator/
-- CAGR Calculator: https://wealtharrays.com/cagr-calculator/
-- Car Loan EMI Calculator: https://wealtharrays.com/car-loan-calculator/
-- Personal Loan Calculator: https://wealtharrays.com/personal-loan-calculator/
-- Debt Payoff Calculator: https://wealtharrays.com/debt-payoff-calculator/
-- Inflation Calculator: https://wealtharrays.com/inflation-calculator/
-- Net Worth Calculator: https://wealtharrays.com/net-worth-calculator/
-- Overtime Pay Calculator: https://wealtharrays.com/overtime-pay-calculator/
-- Freelance Rate Calculator: https://wealtharrays.com/freelance-rate-calculator/
-- Income Tax Planner: https://wealtharrays.com/income-tax-planner/
-- Home Loan EMI Calculator: https://wealtharrays.com/home-loan-emi-calculator/
-- Currency Converter: https://wealtharrays.com/currency-converter/
-- Flat Cost Calculator: https://wealtharrays.com/flat-cost-calculator/
-- Loan EMI Calculator: https://wealtharrays.com/loan-emi-calculator/
-- Capital Gain Calculator: https://wealtharrays.com/capital-gain-calculator/
-- Lumpsum + SIP Calculator: https://wealtharrays.com/lumpsum-sip-calculator/
-- Loan Against Property Calculator: https://wealtharrays.com/loan-against-property-calculator/
-- Home Loan Eligibility Calculator: https://wealtharrays.com/home-loan-eligibility-calculator/
-- Silver Jewelry Calculator: https://wealtharrays.com/silver-jewelry-calculator/
-- Advanced Home Loan Eligibility Calculator: https://wealtharrays.com/advanced-home-loan-eligibility-calculator/
-- Consumer Durable Loan Calculator: https://wealtharrays.com/consumer-durable-loan-calculator/
-- Gold Jewelry Calculator: https://wealtharrays.com/gold-jewelry-calculator/
-- Loan Prepayment vs Investing Calculator: https://wealtharrays.com/loan-prepayment-vs-sip-calculator/
-- Loan-to-Value (LTV) Calculator: https://wealtharrays.com/loan-to-value-ltv-calculator/
-- Stamp Duty Calculator: https://wealtharrays.com/stamp-duty-calculator/
-- Property Calculator: https://wealtharrays.com/property-calculator/
-- Loan Interest Calculator: https://wealtharrays.com/loan-interest-calculator/
+- [SIP Calculator](https://wealtharrays.com/sip-calculator/)
+- [Compound Interest](https://wealtharrays.com/compound-interest-calculator/)
+- [Mortgage / Loan EMI](https://wealtharrays.com/mortgage-emi-calculator/)
+- [ROI Calculator](https://wealtharrays.com/roi-calculator/)
+- [Simple Interest](https://wealtharrays.com/simple-interest-calculator/)
+- [Freedom Milestone](https://wealtharrays.com/retirement-calculator/)
+- [Salary ↔ Hourly](https://wealtharrays.com/salary-to-hourly-calculator/)
+- [Profit Margin](https://wealtharrays.com/profit-margin-calculator/)
+- [Fixed Deposit Calculator](https://wealtharrays.com/fixed-deposit-calculator/)
+- [Recurring Deposit Calculator](https://wealtharrays.com/recurring-deposit-calculator/)
+- [Lumpsum Calculator](https://wealtharrays.com/lumpsum-calculator/)
+- [CAGR Calculator](https://wealtharrays.com/cagr-calculator/)
+- [Car Loan EMI Calculator](https://wealtharrays.com/car-loan-calculator/)
+- [Personal Loan Calculator](https://wealtharrays.com/personal-loan-calculator/)
+- [Debt Payoff Calculator](https://wealtharrays.com/debt-payoff-calculator/)
+- [Inflation Calculator](https://wealtharrays.com/inflation-calculator/)
+- [Net Worth Calculator](https://wealtharrays.com/net-worth-calculator/)
+- [Overtime Pay Calculator](https://wealtharrays.com/overtime-pay-calculator/)
+- [Freelance Rate Calculator](https://wealtharrays.com/freelance-rate-calculator/)
+- [Income Tax Planner](https://wealtharrays.com/income-tax-planner/)
+- [Home Loan EMI Calculator](https://wealtharrays.com/home-loan-emi-calculator/)
+- [Currency Converter](https://wealtharrays.com/currency-converter/)
+- [Flat Cost Calculator](https://wealtharrays.com/flat-cost-calculator/)
+- [Loan EMI Calculator](https://wealtharrays.com/loan-emi-calculator/)
+- [Capital Gain Calculator](https://wealtharrays.com/capital-gain-calculator/)
+- [Lumpsum + SIP Calculator](https://wealtharrays.com/lumpsum-sip-calculator/)
+- [Loan Against Property Calculator](https://wealtharrays.com/loan-against-property-calculator/)
+- [Home Loan Eligibility Calculator](https://wealtharrays.com/home-loan-eligibility-calculator/)
+- [Silver Jewelry Calculator](https://wealtharrays.com/silver-jewelry-calculator/)
+- [Advanced Home Loan Eligibility Calculator](https://wealtharrays.com/advanced-home-loan-eligibility-calculator/)
+- [Consumer Durable Loan Calculator](https://wealtharrays.com/consumer-durable-loan-calculator/)
+- [Gold Jewelry Calculator](https://wealtharrays.com/gold-jewelry-calculator/)
+- [Loan Prepayment vs Investing Calculator](https://wealtharrays.com/loan-prepayment-vs-sip-calculator/)
+- [Loan-to-Value (LTV) Calculator](https://wealtharrays.com/loan-to-value-ltv-calculator/)
+- [Stamp Duty Calculator](https://wealtharrays.com/stamp-duty-calculator/)
+- [Property Calculator](https://wealtharrays.com/property-calculator/)
+- [Loan Interest Calculator](https://wealtharrays.com/loan-interest-calculator/)
 
-- PPF Calculator: https://wealtharrays.com/ppf-calculator/
-- EPF Calculator: https://wealtharrays.com/epf-calculator/
-- GST Calculator: https://wealtharrays.com/gst-calculator/
-- Emergency Fund Calculator: https://wealtharrays.com/emergency-fund-calculator/
-- Credit Card Payoff Calculator: https://wealtharrays.com/credit-card-payoff-calculator/
-- Step-Up SIP Calculator: https://wealtharrays.com/step-up-sip-calculator/
-- SIP Goal Calculator: https://wealtharrays.com/sip-goal-calculator/
-- Gratuity Calculator: https://wealtharrays.com/gratuity-calculator/
-- HRA Exemption Calculator: https://wealtharrays.com/hra-exemption-calculator/
-- NPS Calculator: https://wealtharrays.com/nps-calculator/
-- SWP Calculator: https://wealtharrays.com/swp-calculator/
-- Sukanya Samriddhi (SSY) Calculator: https://wealtharrays.com/ssy-calculator/
-- Rule of 72 Calculator: https://wealtharrays.com/rule-of-72-calculator/
-- Rent vs Buy Calculator: https://wealtharrays.com/rent-vs-buy-calculator/
-- FIRE Calculator: https://wealtharrays.com/fire-calculator/
-- 50/30/20 Budget Calculator: https://wealtharrays.com/budget-calculator/
-- Break-Even Calculator: https://wealtharrays.com/break-even-calculator/
-- Cost of Delay SIP Calculator: https://wealtharrays.com/cost-of-delay-sip-calculator/
+- [PPF Calculator](https://wealtharrays.com/ppf-calculator/)
+- [EPF Calculator](https://wealtharrays.com/epf-calculator/)
+- [GST Calculator](https://wealtharrays.com/gst-calculator/)
+- [Emergency Fund Calculator](https://wealtharrays.com/emergency-fund-calculator/)
+- [Credit Card Payoff Calculator](https://wealtharrays.com/credit-card-payoff-calculator/)
+- [Step-Up SIP Calculator](https://wealtharrays.com/step-up-sip-calculator/)
+- [SIP Goal Calculator](https://wealtharrays.com/sip-goal-calculator/)
+- [Gratuity Calculator](https://wealtharrays.com/gratuity-calculator/)
+- [HRA Exemption Calculator](https://wealtharrays.com/hra-exemption-calculator/)
+- [NPS Calculator](https://wealtharrays.com/nps-calculator/)
+- [SWP Calculator](https://wealtharrays.com/swp-calculator/)
+- [Sukanya Samriddhi (SSY) Calculator](https://wealtharrays.com/ssy-calculator/)
+- [Rule of 72 Calculator](https://wealtharrays.com/rule-of-72-calculator/)
+- [Rent vs Buy Calculator](https://wealtharrays.com/rent-vs-buy-calculator/)
+- [FIRE Calculator](https://wealtharrays.com/fire-calculator/)
+- [50/30/20 Budget Calculator](https://wealtharrays.com/budget-calculator/)
+- [Break-Even Calculator](https://wealtharrays.com/break-even-calculator/)
+- [Cost of Delay SIP Calculator](https://wealtharrays.com/cost-of-delay-sip-calculator/)
 
 ## Calculator collections
 
-- https://wealtharrays.com/category-investment
-- https://wealtharrays.com/category-loan
-- https://wealtharrays.com/category-banking
-- https://wealtharrays.com/category-retirement
-- https://wealtharrays.com/category-salary
-- https://wealtharrays.com/category-business
+- [/category-investment](https://wealtharrays.com/category-investment)
+- [/category-loan](https://wealtharrays.com/category-loan)
+- [/category-banking](https://wealtharrays.com/category-banking)
+- [/category-retirement](https://wealtharrays.com/category-retirement)
+- [/category-salary](https://wealtharrays.com/category-salary)
+- [/category-business](https://wealtharrays.com/category-business)
 
 ## Advanced scenario tools
 
-- https://wealtharrays.com/scenario-lab — Compare scenarios and test sensitivity
-- https://wealtharrays.com/goal-planner — Convert goals into contribution and gap scenarios
-- https://wealtharrays.com/financial-workspace — Organize browser-first financial scenarios
+- [Compare scenarios and test sensitivity](https://wealtharrays.com/scenario-lab)
+- [Convert goals into contribution and gap scenarios](https://wealtharrays.com/goal-planner)
+- [Organize browser-first financial scenarios](https://wealtharrays.com/financial-workspace)
 
 ## Guide library
 
-- https://wealtharrays.com/articles/compound-interest-guide
-- https://wealtharrays.com/articles/how-inflation-changes-a-retirement-target
-- https://wealtharrays.com/articles/how-to-build-a-realistic-monthly-budget
-- https://wealtharrays.com/articles/how-to-build-an-emergency-fund
-- https://wealtharrays.com/articles/how-to-calculate-real-return-after-inflation
-- https://wealtharrays.com/articles/how-to-compare-loan-offers-beyond-emi
-- https://wealtharrays.com/articles/how-to-compare-sip-scenarios-properly
-- https://wealtharrays.com/articles/how-to-read-an-investment-return-number
-- https://wealtharrays.com/articles/how-to-stress-test-a-retirement-goal
-- https://wealtharrays.com/articles/how-to-use-a-debt-payoff-calculator
-- https://wealtharrays.com/articles/how-to-use-a-net-worth-calculator
-- https://wealtharrays.com/articles/how-to-use-a-salary-to-hourly-calculator
-- https://wealtharrays.com/articles/how-to-use-an-inflation-calculator
-- https://wealtharrays.com/articles/how-to-use-financial-calculators
-- https://wealtharrays.com/articles/how-to-use-scenarios-instead-of-one-financial-forecast
-- https://wealtharrays.com/articles/loan-emi-guide
-- https://wealtharrays.com/articles/roi-guide
-- https://wealtharrays.com/articles/sip-calculator-guide
-- https://wealtharrays.com/articles/sip-calculator-with-inflation-and-tax
-- https://wealtharrays.com/articles/step-up-sip-calculator-guide
-- https://wealtharrays.com/articles/when-cagr-can-mislead-you
-- https://wealtharrays.com/articles/why-a-lower-emi-can-cost-you-more-overall
-- https://wealtharrays.com/articles/why-compounding-looks-slow-before-it-looks-powerful
-- https://wealtharrays.com/articles/why-one-crore-in-the-future-may-not-mean-what-you-think
+- [/articles/compound-interest-guide](https://wealtharrays.com/articles/compound-interest-guide)
+- [/articles/how-inflation-changes-a-retirement-target](https://wealtharrays.com/articles/how-inflation-changes-a-retirement-target)
+- [/articles/how-to-build-a-realistic-monthly-budget](https://wealtharrays.com/articles/how-to-build-a-realistic-monthly-budget)
+- [/articles/how-to-build-an-emergency-fund](https://wealtharrays.com/articles/how-to-build-an-emergency-fund)
+- [/articles/how-to-calculate-real-return-after-inflation](https://wealtharrays.com/articles/how-to-calculate-real-return-after-inflation)
+- [/articles/how-to-compare-loan-offers-beyond-emi](https://wealtharrays.com/articles/how-to-compare-loan-offers-beyond-emi)
+- [/articles/how-to-compare-sip-scenarios-properly](https://wealtharrays.com/articles/how-to-compare-sip-scenarios-properly)
+- [/articles/how-to-read-an-investment-return-number](https://wealtharrays.com/articles/how-to-read-an-investment-return-number)
+- [/articles/how-to-stress-test-a-retirement-goal](https://wealtharrays.com/articles/how-to-stress-test-a-retirement-goal)
+- [/articles/how-to-use-a-debt-payoff-calculator](https://wealtharrays.com/articles/how-to-use-a-debt-payoff-calculator)
+- [/articles/how-to-use-a-net-worth-calculator](https://wealtharrays.com/articles/how-to-use-a-net-worth-calculator)
+- [/articles/how-to-use-a-salary-to-hourly-calculator](https://wealtharrays.com/articles/how-to-use-a-salary-to-hourly-calculator)
+- [/articles/how-to-use-an-inflation-calculator](https://wealtharrays.com/articles/how-to-use-an-inflation-calculator)
+- [/articles/how-to-use-financial-calculators](https://wealtharrays.com/articles/how-to-use-financial-calculators)
+- [/articles/how-to-use-scenarios-instead-of-one-financial-forecast](https://wealtharrays.com/articles/how-to-use-scenarios-instead-of-one-financial-forecast)
+- [/articles/loan-emi-guide](https://wealtharrays.com/articles/loan-emi-guide)
+- [/articles/roi-guide](https://wealtharrays.com/articles/roi-guide)
+- [/articles/sip-calculator-guide](https://wealtharrays.com/articles/sip-calculator-guide)
+- [/articles/sip-calculator-with-inflation-and-tax](https://wealtharrays.com/articles/sip-calculator-with-inflation-and-tax)
+- [/articles/step-up-sip-calculator-guide](https://wealtharrays.com/articles/step-up-sip-calculator-guide)
+- [/articles/when-cagr-can-mislead-you](https://wealtharrays.com/articles/when-cagr-can-mislead-you)
+- [/articles/why-a-lower-emi-can-cost-you-more-overall](https://wealtharrays.com/articles/why-a-lower-emi-can-cost-you-more-overall)
+- [/articles/why-compounding-looks-slow-before-it-looks-powerful](https://wealtharrays.com/articles/why-compounding-looks-slow-before-it-looks-powerful)
+- [/articles/why-one-crore-in-the-future-may-not-mean-what-you-think](https://wealtharrays.com/articles/why-one-crore-in-the-future-may-not-mean-what-you-think)
 
 ## Editorial principles
 
