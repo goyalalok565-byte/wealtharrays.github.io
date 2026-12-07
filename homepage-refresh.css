@@ -418,3 +418,13 @@ main#main-content .cat-grid{gap:28px!important}
 .wa-emi-result output{color:var(--text)!important}
 .wa-emi-result-meta span{color:var(--text)!important;opacity:1!important}
 .wa-emi-result-meta strong{color:var(--text)!important;opacity:1!important}
+
+
+/* Desktop header stability: reserve intrinsic control space before currency options load. */
+@media (min-width: 1001px) {
+  .site-nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{flex:0 0 auto;white-space:nowrap}
+  .masthead-controls{flex:0 0 auto}
+  .masthead-controls select{width:116px;min-width:116px;flex:0 0 116px}
+}
