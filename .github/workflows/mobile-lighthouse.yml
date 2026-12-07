@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   lighthouse:
-    if: ${{ (github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/release/phase0-clean') || startsWith(github.ref, 'refs/heads/phase0/pr-c'))) || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'release/phase0-clean') || startsWith(github.head_ref, 'phase0/pr-c'))) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/release/phase0-clean') || startsWith(github.ref, 'refs/heads/phase0/pr-c') || startsWith(github.ref, 'refs/heads/fix/desktop-cls-current-main'))) || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'release/phase0-clean') || startsWith(github.head_ref, 'phase0/pr-c') || startsWith(github.head_ref, 'fix/desktop-cls-current-main'))) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -89,6 +89,11 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node qa/third-party-loading-browser-smoke.mjs
+      - name: Diagnose desktop homepage CLS and capture shift culprits
+        env:
+          BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
+          LH_DESKTOP_OUTPUT_DIR: /tmp/wa-desktop-home-cls
+        run: node qa/desktop-homepage-cls-diagnostic.mjs
       - name: Run seven-page mobile Lighthouse baseline
         env:
           BASE_URL: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && 'http://127.0.0.1:4173' || 'https://wealtharrays.com' }}
@@ -110,11 +115,13 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: wealth-arrays-seven-page-mobile-performance
-          path: /tmp/wa-lighthouse/
+          path: |
+            /tmp/wa-lighthouse/
+            /tmp/wa-desktop-home-cls/
           retention-days: 14
 
   main-homepage-baseline:
-    if: ${{ (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'release/phase0-clean') || startsWith(github.head_ref, 'phase0/pr-c'))) || (github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/release/phase0-clean') || startsWith(github.ref, 'refs/heads/phase0/pr-c'))) }}
+    if: ${{ (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'release/phase0-clean') || startsWith(github.head_ref, 'phase0/pr-c') || startsWith(github.head_ref, 'fix/desktop-cls-current-main'))) || (github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/release/phase0-clean') || startsWith(github.ref, 'refs/heads/phase0/pr-c') || startsWith(github.ref, 'refs/heads/fix/desktop-cls-current-main'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
