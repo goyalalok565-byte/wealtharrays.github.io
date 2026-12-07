@@ -153,7 +153,8 @@ paths:
               schema: {$ref: '#/components/schemas/ErrorResponse'}
   /v1/models:
     get:
-      summary: List available calculation models
+      summary: List all currently supported calculation models, inputs and assumptions
+      description: Includes deterministic generic financial models. Country metadata does not activate jurisdiction-specific tax or legal rules unless an endpoint explicitly documents them.
       operationId: listModels
       responses:
         '200':

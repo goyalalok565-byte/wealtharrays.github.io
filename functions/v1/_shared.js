@@ -22,7 +22,14 @@ export const MODEL_LIST = [
   { id: "cagr", version: API_VERSION, title: "CAGR", inputs: ["startValue", "endValue", "years"], assumptions: "Positive starting and ending values over a positive duration." },
   { id: "inflation", version: API_VERSION, title: "Inflation projection", inputs: ["currentCost", "annualInflationRate", "years"], assumptions: "Constant annual inflation compounded yearly." },
   { id: "simple-interest", version: API_VERSION, title: "Simple interest", inputs: ["principal", "annualRate", "years"], assumptions: "Simple, non-compounding interest." },
-  { id: "currency-converter", version: API_VERSION, title: "Currency conversion", inputs: ["amount", "rate", "from", "to"], assumptions: "Uses the exchange rate supplied in the request; live rates are available separately at /v1/fx." }
+  { id: "currency-converter", version: API_VERSION, title: "Currency conversion", inputs: ["amount", "rate", "from", "to"], assumptions: "Uses the exchange rate supplied in the request; live rates are available separately at /v1/fx." },
+  { id: "recurring-deposit", version: API_VERSION, title: "Recurring deposit maturity", inputs: ["monthly", "annualRate", "years"], assumptions: "Equal monthly deposits at the end of each month; constant nominal annual rate divided by 12; bank-specific tax and terms excluded." },
+  { id: "roi", version: API_VERSION, title: "Return on investment", inputs: ["initialCost", "finalValue", "years"], assumptions: "Endpoint gain and annualized return; ignores interim cash flows, fees, taxes and timing differences." },
+  { id: "net-worth", version: API_VERSION, title: "Net worth", inputs: ["cash", "investments", "property", "liabilities"], assumptions: "Point-in-time assets less liabilities; values are supplied by the user and are not independently verified." },
+  { id: "emergency-fund", version: API_VERSION, title: "Emergency fund target", inputs: ["monthlyExpenses", "targetMonths", "currentSavings", "monthlySaving"], assumptions: "Target equals monthly expenses multiplied by the selected months; excludes investment returns and inflation." },
+  { id: "rule-of-72", version: API_VERSION, title: "Rule of 72", inputs: ["annualRate", "targetMultiple"], assumptions: "Rule-of-72 is an approximation; exact doubling/multiple time assumes a constant effective annual return and no contributions or withdrawals." },
+  { id: "salary-hourly", version: API_VERSION, title: "Salary to hourly conversion", inputs: ["direction", "amount", "hoursPerWeek", "weeksPerYear"], assumptions: "Straight-line gross-pay conversion; excludes taxes, benefits, overtime and unpaid time not reflected in working weeks." },
+  { id: "profit-margin", version: API_VERSION, title: "Gross and net profit margin", inputs: ["revenue", "cogs", "expenses"], assumptions: "Gross profit subtracts cost of goods sold; net profit also subtracts operating expenses. Margins are undefined when revenue is zero." }
 ];
 const numeric = (v, name, { min = 0, max = 1e15, optional = false, fallback } = {}) => {
   if (optional && (v === undefined || v === null || v === "")) v = fallback;
@@ -102,9 +109,81 @@ export function calculate(model, input) {
       assumptions = "User-supplied exchange rate; provider spreads and fees excluded.";
       break;
     }
+    case "recurring-deposit": {
+      const monthly = n("monthly"), annualRate = rate(), duration = years();
+      const months = Math.round(duration * 12), monthlyRate = annualRate / 1200;
+      const invested = monthly * months;
+      const maturity = monthlyRate === 0
+        ? invested
+        : monthly * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
+      results = [money("Total deposits", invested), money("Estimated interest", maturity - invested), money("Estimated maturity value", maturity, "positive")];
+      assumptions = "Equal deposits at each month end; constant nominal annual rate divided by 12; tax and bank-specific terms excluded.";
+      break;
+    }
+    case "roi": {
+      const initialCost = n("initialCost", { min: Number.MIN_VALUE });
+      const finalValue = n("finalValue");
+      const duration = n("years", { min: Number.MIN_VALUE, max: 100 });
+      const gain = finalValue - initialCost;
+      const roi = gain / initialCost * 100;
+      const annualized = (Math.pow(finalValue / initialCost, 1 / duration) - 1) * 100;
+      results = [money("Net gain / loss", gain), percent("Total ROI", roi), percent("Annualized ROI", annualized)];
+      assumptions = "Endpoint comparison only; annualized ROI assumes a single initial outlay and a single final value with no interim cash flows.";
+      break;
+    }
+    case "net-worth": {
+      const cash = n("cash"), investments = n("investments"), property = n("property"), liabilities = n("liabilities");
+      const assets = cash + investments + property;
+      results = [money("Total assets", assets), money("Total liabilities", liabilities), money("Net worth", assets - liabilities)];
+      assumptions = "Point-in-time assets less liabilities; user-supplied values are not independently verified.";
+      break;
+    }
+    case "emergency-fund": {
+      const monthlyExpenses = n("monthlyExpenses"), targetMonths = n("targetMonths", { min: 1, max: 60 });
+      const currentSavings = n("currentSavings"), monthlySaving = n("monthlySaving");
+      const target = monthlyExpenses * targetMonths;
+      const gap = Math.max(0, target - currentSavings);
+      const months = gap === 0 ? 0 : monthlySaving > 0 ? Math.ceil(gap / monthlySaving) : 0;
+      results = [money("Emergency fund target", target), money("Additional savings needed", gap), number("Months to target (0 = funded or no monthly saving)", months)];
+      assumptions = "Target equals monthly expenses multiplied by selected months; no interest, investment return or inflation is applied.";
+      break;
+    }
+    case "rule-of-72": {
+      const annualRate = rate();
+      if (annualRate === 0) throw Object.assign(new Error("annualRate must be greater than zero for doubling-time estimates."), { field: "annualRate" });
+      const targetMultiple = n("targetMultiple", { min: 1.0000001, max: 1000000, optional: true, fallback: 2 });
+      const approximate = 72 / annualRate;
+      const exactDoubling = Math.log(2) / Math.log(1 + annualRate / 100);
+      const exactMultiple = Math.log(targetMultiple) / Math.log(1 + annualRate / 100);
+      results = [number("Rule-of-72 estimate (years)", approximate), number("Exact doubling time (years)", exactDoubling), number("Approximation difference (years)", approximate - exactDoubling), number("Exact target-multiple time (years)", exactMultiple)];
+      assumptions = "Rule-of-72 is approximate; exact values assume a constant effective annual return with no cash flows.";
+      break;
+    }
+    case "salary-hourly": {
+      const direction = v.direction === undefined ? "toHourly" : v.direction;
+      if (!["toHourly", "toSalary"].includes(direction)) throw Object.assign(new Error("direction must be 'toHourly' or 'toSalary'."), { field: "direction" });
+      const amount = n("amount");
+      const hoursPerWeek = n("hoursPerWeek", { min: 1, max: 100 });
+      const weeksPerYear = n("weeksPerYear", { min: 1, max: 52 });
+      const totalHours = hoursPerWeek * weeksPerYear;
+      results = direction === "toHourly"
+        ? [number("Working hours per year", totalHours), money("Gross hourly rate", amount / totalHours)]
+        : [number("Working hours per year", totalHours), money("Gross annual salary", amount * totalHours)];
+      assumptions = "Straight-line gross-pay conversion; excludes taxes, benefits and overtime.";
+      break;
+    }
+    case "profit-margin": {
+      const revenue = n("revenue"), cogs = n("cogs"), expenses = n("expenses");
+      const grossProfit = revenue - cogs, netProfit = grossProfit - expenses;
+      const grossMargin = revenue === 0 ? null : grossProfit / revenue * 100;
+      const netMargin = revenue === 0 ? null : netProfit / revenue * 100;
+      results = [money("Gross profit", grossProfit), percent("Gross margin", grossMargin), money("Net profit", netProfit), percent("Net margin", netMargin)];
+      assumptions = "Gross profit subtracts cost of goods sold; net profit also subtracts operating expenses. Margins are undefined when revenue is zero.";
+      break;
+    }
     default: throw Object.assign(new Error("Unsupported model. Use GET /v1/models to list supported models."), { unsupported: true });
   }
-  if (results.some(r => !Number.isFinite(r.value))) throw new Error("Calculation exceeded the supported numeric range.");
+  if (results.some(r => r.value !== null && !Number.isFinite(r.value))) throw new Error("Calculation exceeded the supported numeric range.");
   return { results, assumptions };
 }
 
